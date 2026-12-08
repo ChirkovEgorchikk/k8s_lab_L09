@@ -8,19 +8,6 @@
 
 Изучить основные принципы работы Kubernetes, развернуть приложение со счётчиком посещений, настроить балансировку нагрузки между репликами и выполнить обновление приложения с использованием стратегии Rolling Update.
 
-## Используемые технологии
-
-- Ubuntu
-- VirtualBox
-- Docker
-- Kubernetes
-- Minikube
-- kubectl
-- Python
-- Flask
-- Redis
-- Git
-
 ## 1. Архитектура приложения
 
 В рамках лабораторной работы приложение Flask + Redis из лабораторной работы №8 переносится в кластер Kubernetes.
@@ -53,7 +40,8 @@ kubectl get nodes
 
 ### Скриншот №1. Проверка состояния Minikube
 
-![Состояние кластера Kubernetes](screenshots/01-minikube.png)
+<img width="1256" height="725" alt="Снимок экрана 2026-12-09 032257" src="https://github.com/user-attachments/assets/5eb7eb94-e729-4423-bcef-7d415462d5d4" />
+
 
 ## 3. Подготовка приложения Flask + Redis
 
@@ -98,7 +86,8 @@ minikube image ls | grep -E 'flask|redis'
 
 ### Скриншот №2. Образы приложения внутри Minikube
 
-![Образы Flask и Redis](screenshots/02-images.png)
+<img width="1256" height="80" alt="Снимок экрана 2026-12-09 034329" src="https://github.com/user-attachments/assets/f9c734dd-e00d-4815-a2de-845456714405" />
+
 
 ## 5. Создание манифестов Kubernetes
 
@@ -139,7 +128,8 @@ kubectl get pods
 
 ### Скриншот №3. Запущенные Pod
 
-![Пять реплик Flask и Redis](screenshots/03-pods.png)
+<img width="1245" height="646" alt="Снимок экрана 2026-12-09 042813" src="https://github.com/user-attachments/assets/aba5b054-e779-45d7-9588-f03ad4ee71a3" />
+
 
 Проверка Deployment и ReplicaSet:
 
@@ -152,7 +142,8 @@ Deployment обеспечивает поддержание заданного к
 
 ### Скриншот №4. Состояние Deployment и ReplicaSet
 
-![Deployment и ReplicaSet](screenshots/04-deployments.png)
+<img width="1078" height="291" alt="Снимок экрана 2026-12-09 035631" src="https://github.com/user-attachments/assets/957b12a1-82f1-4988-b126-499883d02891" />
+
 
 ## 7. Настройка сетевых сервисов
 
@@ -182,7 +173,8 @@ kubectl get services
 
 ### Скриншот №5. LoadBalancer и ClusterIP
 
-![Сетевые сервисы Kubernetes](screenshots/05-services.png)
+<img width="874" height="156" alt="Снимок экрана 2026-12-09 035858" src="https://github.com/user-attachments/assets/e229d71d-6472-4798-bf23-b2c0701a6a69" />
+
 
 ## 8. Проверка балансировки нагрузки
 
@@ -211,7 +203,9 @@ done
 
 ### Скриншот №6. Проверка распределения запросов между репликами
 
-![Балансировка нагрузки и счётчик посещений](screenshots/06-load-balancing.png)
+<img width="1266" height="891" alt="Снимок экрана 2026-12-09 040648" src="https://github.com/user-attachments/assets/d1ee9c2a-9128-430c-bd9e-ccb57629fffc" />
+<img width="1259" height="284" alt="Снимок экрана 2026-12-09 040659" src="https://github.com/user-attachments/assets/881da11c-d0c5-4a0d-8d09-3a22bda14b8d" />
+
 
 Проверка значения счётчика непосредственно в Redis:
 
@@ -232,10 +226,6 @@ http://EXTERNAL_IP:8000
 ```
 
 Вместо EXTERNAL_IP используется адрес, назначенный сервису LoadBalancer.
-
-### Скриншот №7. Работа приложения версии v1
-
-![Первая версия Flask-приложения](screenshots/07-flask-v1.png)
 
 ## 10. Обновление приложения — Rolling Update
 
@@ -273,7 +263,8 @@ minikube image ls | grep flask
 
 ### Скриншот №8. Образы Flask версий v1 и v2
 
-![Две версии Docker-образа](screenshots/08-images-v1-v2.png)
+<img width="1213" height="79" alt="Снимок экрана 2026-12-09 042040" src="https://github.com/user-attachments/assets/90466e24-8977-4b33-9df6-6a5ad0617835" />
+
 
 Обновление Deployment:
 
@@ -298,7 +289,8 @@ kubectl get replicasets
 
 ### Скриншот №9. Результат выполнения Rolling Update
 
-![Обновление Deployment Flask](screenshots/09-rolling-update.png)
+<img width="1245" height="646" alt="Снимок экрана 2026-12-09 042813" src="https://github.com/user-attachments/assets/f3dc768a-e948-4209-9382-a718db1be0d5" />
+
 
 ## 11. Проверка обновлённого приложения
 
@@ -314,7 +306,8 @@ curl "http://${EXTERNAL_IP}:8000/"
 
 ### Скриншот №10. Работа приложения версии v2
 
-![Обновлённое Flask-приложение](screenshots/10-flask-v2.png)
+<img width="1231" height="106" alt="Снимок экрана 2026-12-09 042915" src="https://github.com/user-attachments/assets/285b0b6b-ed96-42ee-8d35-17f642348e0a" />
+
 
 ## 12. Структура проекта
 
